@@ -1,0 +1,113 @@
+{
+  "project_shape": "fullstack",
+  "modules": [
+    {
+      "id": "transport",
+      "name": "HTTP 输入与路由",
+      "paths": [
+        "http_decode.go",
+        "http_run.go",
+        "routes.go"
+      ]
+    },
+    {
+      "id": "presentation",
+      "name": "结果视图与产物",
+      "paths": [
+        "result.go",
+        "artifact.go",
+        "web/app.js"
+      ]
+    },
+    {
+      "id": "domain-1",
+      "name": "光学校准",
+      "paths": [
+        "fit.go",
+        "radial.go",
+        "residual.go"
+      ]
+    },
+    {
+      "id": "domain-2",
+      "name": "逆向采样",
+      "paths": [
+        "coordinates.go",
+        "interpolation.go",
+        "remap.go"
+      ]
+    },
+    {
+      "id": "domain-3",
+      "name": "有效区域",
+      "paths": [
+        "coverage.go",
+        "crop.go",
+        "png_export.go"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "flow-1",
+      "name": "光学校准",
+      "entry": "POST /api/run / go executable -check",
+      "steps": [
+        "读取并校验输入",
+        "光学校准",
+        "生成可观察校样"
+      ],
+      "module_ids": [
+        "transport",
+        "domain-1",
+        "presentation"
+      ],
+      "success": "从观测恢复径向参数且残差趋零",
+      "failure": "不可单调映射必须拒绝",
+      "verification": "./build/workbench -check"
+    },
+    {
+      "id": "flow-2",
+      "name": "逆向采样",
+      "entry": "POST /api/run / go executable -check",
+      "steps": [
+        "读取并校验输入",
+        "逆向采样",
+        "生成可观察校样"
+      ],
+      "module_ids": [
+        "transport",
+        "domain-2",
+        "presentation"
+      ],
+      "success": "零参数保留像素与完整覆盖",
+      "failure": "恒等映射改变灰度",
+      "verification": "./build/workbench -check"
+    },
+    {
+      "id": "flow-3",
+      "name": "有效区域",
+      "entry": "POST /api/run / go executable -check",
+      "steps": [
+        "读取并校验输入",
+        "有效区域",
+        "生成可观察校样"
+      ],
+      "module_ids": [
+        "transport",
+        "domain-3",
+        "presentation"
+      ],
+      "success": "裁框为测试有效掩模的最大矩形并输出 PNG",
+      "failure": "矩形跨越无效像素",
+      "verification": "./build/workbench -check"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "光学校准",
+      "逆向采样",
+      "有效区域"
+    ]
+  }
+}

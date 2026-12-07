@@ -1,0 +1,29 @@
+{
+  "selectedTileIds": [],
+  "totalCost": 0,
+  "budget": 0,
+  "crop": {
+    "x": 4,
+    "y": 4,
+    "width": 1,
+    "height": 1
+  },
+  "hasPrintableCrop": true,
+  "canvasSize": [
+    9,
+    9
+  ],
+  "opaquePixels": 1,
+  "cropPixels": 1,
+  "cropColors": [
+    [
+      120,
+      90,
+      140
+    ]
+  ],
+  "png": {
+    "uncropped": "uncropped.png",
+    "crop": "crop.png"
+  }
+}

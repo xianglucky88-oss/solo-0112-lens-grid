@@ -23,5 +23,5 @@ func correct(in Input) (Correction, error) {
 		}
 	}
 	rr, rmse := residuals(in.Observations, m)
-	return Correction{m, r, crop, coverage(r), rr, rmse}, nil
+	return Correction{Model: m, Raster: r, Crop: crop, Coverage: coverage(r), Residuals: rr, RMSE: rmse}, nil
 }

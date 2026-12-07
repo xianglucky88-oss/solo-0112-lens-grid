@@ -45,6 +45,22 @@
         "crop.go",
         "png_export.go"
       ]
+    },
+    {
+      "id": "edge-calibration",
+      "name": "直边标定与旋正交付",
+      "paths": [
+        "edge_model.go",
+        "edge_calibration.go",
+        "edge_remap.go",
+        "edge_run.go",
+        "edge_report.go",
+        "edge_preview.go",
+        "edge_acceptance.go",
+        "edge_demo.go",
+        "web/app.js",
+        "web/index.html"
+      ]
     }
   ],
   "workflows": [
@@ -101,13 +117,33 @@
       "success": "裁框为测试有效掩模的最大矩形并输出 PNG",
       "failure": "矩形跨越无效像素",
       "verification": "./build/workbench -check"
+    },
+    {
+      "id": "flow-4",
+      "name": "共享直边标定",
+      "entry": "POST /api/run / GET /api/edge-demo / go executable -check",
+      "steps": [
+        "校验横/竖组、容差、必留点和共享移除预算",
+        "枚举径向系数候选与预标疑点移除集合",
+        "求解共用旋正角和最窄带约束",
+        "生成未裁旋正稿、SVG 标记核对稿与可裁 PNG"
+      ],
+      "module_ids": [
+        "transport",
+        "edge-calibration",
+        "presentation"
+      ],
+      "success": "斜放验收单在预算 1 时移除邻近线疑点并恢复共用角；零预算或疑点必留时拒绝",
+      "failure": "所有组共用旋正角下无共同解释仍交付",
+      "verification": "./build/workbench -check"
     }
   ],
   "complexity": {
     "mechanisms": [
       "光学校准",
       "逆向采样",
-      "有效区域"
+      "有效区域",
+      "共享直边标定"
     ]
   }
 }

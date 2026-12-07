@@ -101,6 +101,12 @@ button[type=submit] {
   border-color: #d95d35;
 }
 
+button.secondary {
+  background: #e8f1f4;
+  border-color: #214250;
+  color: #214250;
+}
+
 button:disabled {
   opacity: .5;
 }

@@ -19,6 +19,15 @@ func picture(w, h int) *drawing {
 func (d *drawing) rect(x, y, w, h float64, fill string) {
 	fmt.Fprintf(&d.b, `<rect x="%.3f" y="%.3f" width="%.3f" height="%.3f" fill="%s"/>`, x, y, w, h, html.EscapeString(fill))
 }
+func (d *drawing) rectStroke(x, y, w, h float64, fill, stroke string, width float64) {
+	fmt.Fprintf(&d.b, `<rect x="%.3f" y="%.3f" width="%.3f" height="%.3f" fill="%s" stroke="%s" stroke-width="%.2f"/>`, x, y, w, h, html.EscapeString(fill), html.EscapeString(stroke), width)
+}
+func (d *drawing) rectOpacity(x, y, w, h float64, fill string, opacity float64) {
+	fmt.Fprintf(&d.b, `<rect x="%.3f" y="%.3f" width="%.3f" height="%.3f" fill="%s" fill-opacity="%.3f"/>`, x, y, w, h, html.EscapeString(fill), opacity)
+}
+func (d *drawing) circle(x, y, r float64, fill, stroke string, width float64) {
+	fmt.Fprintf(&d.b, `<circle cx="%.3f" cy="%.3f" r="%.3f" fill="%s" stroke="%s" stroke-width="%.2f"/>`, x, y, r, html.EscapeString(fill), html.EscapeString(stroke), width)
+}
 func (d *drawing) line(x1, y1, x2, y2 float64, c string, width float64) {
 	fmt.Fprintf(&d.b, `<line x1="%.3f" y1="%.3f" x2="%.3f" y2="%.3f" stroke="%s" stroke-width="%.2f"/>`, x1, y1, x2, y2, html.EscapeString(c), width)
 }

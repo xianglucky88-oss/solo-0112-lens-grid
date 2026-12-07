@@ -9,7 +9,7 @@
   <body>
     <header>
       <h1 id="title">镜格校直台</h1>
-      <p id="description">用户输入径向光学参数和测试格图，逆向重采样图像并检查校直残差、像素有效覆盖和视场裁切，导出校正图像。</p>
+      <p id="description">依据镜头径向模型逆向取样校直图格；支持共享横/竖直边标定、疑点移除预算、旋正未裁校样与裁框坐标回映。</p>
     </header>
     <main>
       <aside>
@@ -23,6 +23,7 @@
           <div class="actions">
             <button id="evaluate" type="submit">计算校样</button>
             <button id="reset" type="button">载入样例</button>
+            <button id="edge-sample" type="button" class="secondary">载入斜边验收样例</button>
           </div>
           <p id="status" role="status" aria-live="polite"></p>
         </form>

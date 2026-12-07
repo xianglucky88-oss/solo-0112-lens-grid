@@ -13,7 +13,7 @@ func verify() error {
 		return err
 	}
 	r := routes()
-	for _, path := range []string{"/", "/app.js", "/api/demo", "/api/info"} {
+	for _, path := range []string{"/", "/app.js", "/api/demo", "/api/edge-demo", "/api/info"} {
 		w := httptest.NewRecorder()
 		r.ServeHTTP(w, httptest.NewRequest("GET", path, nil))
 		if w.Code != 200 {

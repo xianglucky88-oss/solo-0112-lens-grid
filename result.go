@@ -15,4 +15,5 @@ type Result struct {
 	Rows      [][]string `json:"rows"`
 	Preview   string     `json:"preview"`
 	Artifacts []Artifact `json:"artifacts"`
+	Edge      *EdgePlan  `json:"edge,omitempty"`
 }

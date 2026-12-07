@@ -6,6 +6,9 @@ import (
 )
 
 func domainChecks() error {
+	if err := edgeAcceptanceCheck(); err != nil {
+		return err
+	}
 	in := demo()
 	c, e := correct(in)
 	if e != nil || math.Abs(c.Model.K1-in.K1) > 1e-9 || c.RMSE > 1e-8 || c.Crop.W == 0 {

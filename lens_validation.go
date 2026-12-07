@@ -34,5 +34,8 @@ func validate(in Input) error {
 	if in.Auto && len(in.Observations) < 3 {
 		return fmt.Errorf("at least three calibration observations required")
 	}
+	if err := validateEdgeWorkOrder(in); err != nil {
+		return err
+	}
 	return nil
 }
